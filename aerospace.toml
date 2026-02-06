@@ -1,0 +1,214 @@
+# AeroSpace tiling WM config — sway-inspired, Colemak-DH layout
+# Mod key: alt (Option)
+#
+# Direction keys: m/n/e/i (physical QWERTY h/j/k/l positions on Colemak-DH)
+# Arrow keys work as alternatives everywhere.
+
+config-version = 2
+start-at-login = true
+
+# Normalizations — keep enabled, use join-with instead of split
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+
+# Layout defaults
+default-root-container-layout = 'tiles'
+default-root-container-orientation = 'auto'
+accordion-padding = 20
+
+# Automatically unhide hidden apps when switching to them
+automatically-unhide-macos-hidden-apps = true
+
+# Persistent workspaces (always visible in status)
+persistent-workspaces = ['1', '2', '3', '4', '5', '6', '7', '8', '9']
+
+# JankyBorders: Catppuccin Mocha Lavender active, Surface1 inactive
+after-startup-command = [
+    'exec-and-forget borders active_color=0xffb4befe inactive_color=0xff45475a width=3.0',
+]
+
+on-focus-changed = [
+    'exec-and-forget borders active_color=0xffb4befe inactive_color=0xff45475a width=3.0',
+]
+
+# Mouse follows focused monitor (sway default)
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+
+# --- Colemak-DH key mapping ---
+[key-mapping.key-notation-to-key-code]
+    m = 'm'
+    n = 'n'
+    e = 'e'
+    i = 'i'
+
+# --- Gaps (sway-like) ---
+[gaps]
+inner.horizontal = 8
+inner.vertical = 8
+outer.left = 8
+outer.right = 8
+outer.top = 8
+outer.bottom = 8
+
+# ======================================================================
+# Main mode
+# ======================================================================
+[mode.main.binding]
+
+# --- App launchers ---
+alt-enter = 'exec-and-forget open -na Ghostty'
+alt-b = 'exec-and-forget open -na Safari'
+alt-shift-enter = 'exec-and-forget open -na "Google Chrome"'
+
+# --- Window close ---
+alt-q = 'close'
+
+# --- Focus (sway: $mod+h/j/k/l) ---
+alt-h = 'focus left'
+alt-j = 'focus down'
+alt-k = 'focus up'
+alt-l = 'focus right'
+alt-left = 'focus left'
+alt-down = 'focus down'
+alt-up = 'focus up'
+alt-right = 'focus right'
+
+# --- Move window to prev/next workspace (sway: $mod+Shift+direction) ---
+alt-shift-h = 'move-node-to-workspace prev --focus-follows-window'
+alt-shift-l = 'move-node-to-workspace next --focus-follows-window'
+alt-shift-left = 'move-node-to-workspace prev --focus-follows-window'
+alt-shift-right = 'move-node-to-workspace next --focus-follows-window'
+
+# --- Move/swap windows within workspace ---
+alt-shift-j = 'move down'
+alt-shift-up = 'move up'
+alt-shift-down = 'move down'
+
+# --- Join with neighbor (sway-like split control with normalizations on) ---
+#alt-b = 'join-with left'
+alt-v = 'join-with down'
+
+# --- Layout ---
+alt-slash = 'layout tiles horizontal vertical'
+alt-comma = 'layout accordion horizontal vertical'
+
+# --- Fullscreen (sway: $mod+f) ---
+alt-f = 'fullscreen'
+
+# --- Float (sway: $mod+Shift+space) ---
+alt-shift-space = 'layout floating tiling'
+
+# --- Focus back and forth ---
+alt-space = 'focus-back-and-forth'
+
+# --- Balance sizes ---
+alt-equal = 'balance-sizes'
+
+# --- Resize (quick) ---
+alt-minus = 'resize smart -50'
+alt-shift-equal = 'resize smart +50'
+
+# --- Workspaces (sway: $mod+1..9) ---
+alt-1 = 'workspace 1'
+alt-2 = 'workspace 2'
+alt-3 = 'workspace 3'
+alt-4 = 'workspace 4'
+alt-5 = 'workspace 5'
+alt-6 = 'workspace 6'
+alt-7 = 'workspace 7'
+alt-8 = 'workspace 8'
+alt-9 = 'workspace 9'
+
+# --- Move window to workspace N (sway: $mod+Shift+1..9) ---
+alt-shift-1 = 'move-node-to-workspace 1'
+alt-shift-2 = 'move-node-to-workspace 2'
+alt-shift-3 = 'move-node-to-workspace 3'
+alt-shift-4 = 'move-node-to-workspace 4'
+alt-shift-5 = 'move-node-to-workspace 5'
+alt-shift-6 = 'move-node-to-workspace 6'
+alt-shift-7 = 'move-node-to-workspace 7'
+alt-shift-8 = 'move-node-to-workspace 8'
+alt-shift-9 = 'move-node-to-workspace 9'
+
+# --- Workspace navigation ---
+alt-leftSquareBracket = 'workspace prev --wrap-around'
+alt-rightSquareBracket = 'workspace next --wrap-around'
+alt-tab = 'workspace-back-and-forth'
+alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
+
+# --- Multi-monitor ---
+alt-period = 'focus-monitor next'
+alt-shift-period = 'move-node-to-monitor --wrap-around next'
+
+# --- Modes ---
+alt-r = 'mode resize'
+alt-shift-semicolon = 'mode service'
+alt-shift-c = 'reload-config'
+
+# --- Disable macOS cmd-h (hide app) ---
+cmd-h = []
+
+# ======================================================================
+# Resize mode
+# ======================================================================
+[mode.resize.binding]
+h = 'resize width -50'
+j = 'resize height +50'
+k = 'resize height -50'
+l = 'resize width +50'
+left = 'resize width -50'
+down = 'resize height +50'
+up = 'resize height -50'
+right = 'resize width +50'
+shift-h = 'resize width -10'
+shift-j = 'resize height +10'
+shift-k = 'resize height -10'
+shift-l = 'resize width +10'
+shift-left = 'resize width -10'
+shift-down = 'resize height +10'
+shift-up = 'resize height -10'
+shift-right = 'resize width +10'
+enter = 'mode main'
+esc = 'mode main'
+
+# ======================================================================
+# Service mode
+# ======================================================================
+[mode.service.binding]
+r = ['flatten-workspace-tree', 'mode main']
+f = ['layout floating tiling', 'mode main']
+backspace = ['close-all-windows-but-current', 'mode main']
+b = ['balance-sizes', 'mode main']
+alt-h = ['join-with left', 'mode main']
+alt-j = ['join-with down', 'mode main']
+alt-k = ['join-with up', 'mode main']
+alt-l = ['join-with right', 'mode main']
+alt-left = ['join-with left', 'mode main']
+alt-down = ['join-with down', 'mode main']
+alt-up = ['join-with up', 'mode main']
+alt-right = ['join-with right', 'mode main']
+esc = 'mode main'
+
+# ======================================================================
+# Window rules
+# ======================================================================
+[[on-window-detected]]
+if.app-id = 'com.apple.systempreferences'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.finder'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.calculator'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.ActivityMonitor'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-name-regex-substring = 'Microsoft'
+check-further-callbacks = true
+run = 'layout floating'
